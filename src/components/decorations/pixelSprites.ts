@@ -30,10 +30,6 @@ export interface PixelSprite {
   rects: PixelRect[];
 }
 
-/**
- * Compiles a string-array pixel grid into merged horizontal SVG rectangles
- * so every sprite renders with razor-sharp pixel edges and tiny markup.
- */
 function compileSprite(
   rows: string[],
   palette: Record<string, string>,
@@ -65,39 +61,30 @@ function compileSprite(
 }
 
 const SPRITE_PALETTE: Record<string, string> = {
-  // Snow
   W: "#f1f5f9",
   w: "#dbe4ee",
   S: "#94a3b8",
-  // Spruce needles (dark-mode tuned)
   L: "#2d6a4f",
   G: "#1f4e3a",
   D: "#143527",
-  // Wood / bark / sticks
   T: "#523725",
   t: "#3b2618",
   b: "#27180f",
-  // Snowman accents
   K: "#1e293b",
   O: "#f97316",
   o: "#ea580c",
-  // Fox
   F: "#ea580c",
   f: "#c2410c",
   A: "#f59e0b",
-  // Fire / glow
   Y: "#fef3c7",
   y: "#fbbf24",
   E: "#991b1b",
-  // Iron / stone
   I: "#475569",
   i: "#334155",
   c: "#1e293b",
-  // Ice / frost
   B: "#e0f2fe",
   p: "#bae6fd",
   q: "#7dd3fc",
-  // Terrain dirt
   d: "#36251c",
   e: "#291c15",
   u: "#422e23",
@@ -158,7 +145,6 @@ export const SHORT_SPRUCE = compileSprite(
   SPRITE_PALETTE,
 );
 
-// Classic Minecraft-style snowman — intentionally no hat
 export const SNOWMAN = compileSprite(
   [
     "...WWWWW...",
@@ -178,7 +164,6 @@ export const SNOWMAN = compileSprite(
   SPRITE_PALETTE,
 );
 
-// Curled-up sleeping Minecraft fox resting beside the campfire
 export const SLEEPING_FOX = compileSprite(
   [
     ".b...b......",
@@ -245,7 +230,6 @@ export const SNOW_MOUND = compileSprite(
   SPRITE_PALETTE,
 );
 
-// Seamless 32x6 repeating pixel frost / icicle trim for hero top edge
 export const ICICLE_TILE = compileSprite(
   [
     "WWWWwWWWWWWwWWWWWWWWwWWWWWWwWWWW",
@@ -258,7 +242,6 @@ export const ICICLE_TILE = compileSprite(
   SPRITE_PALETTE,
 );
 
-// Gentle stepped Minecraft snow drift cap for hero bottom corners
 export const SNOW_DRIFT = compileSprite(
   [
     "......WWWWWW........",
@@ -270,7 +253,6 @@ export const SNOW_DRIFT = compileSprite(
   SPRITE_PALETTE,
 );
 
-// Seamless 32x12 repeating Minecraft-inspired snowy grass block terrain
 export const TERRAIN_TILE = compileSprite(
   [
     "WWWWWWwWWWWWWWWwWWWWWWWWWWwWWWWW",

@@ -49,14 +49,12 @@ const icicleBg = spriteDataUri(ICICLE_TILE);
   aria-hidden="true"
   class="hidden absolute inset-0 pointer-events-none select-none overflow-hidden"
 >
-  <!-- Delicate repeating pixel frost & icicles along the top edge (scrolls away with hero) -->
   <div
     class="absolute inset-x-0 top-0 h-[24px] opacity-55 bg-repeat-x"
     style={`background-image: ${icicleBg}; background-size: 128px 24px; image-rendering: pixelated; mask-image: linear-gradient(to right, black 0%, black 22%, transparent 48%, transparent 52%, black 78%, black 100%); -webkit-mask-image: linear-gradient(to right, black 0%, black 22%, transparent 48%, transparent 52%, black 78%, black 100%);`}
   >
   </div>
 
-  <!-- Quiet bottom-left snowy corner silhouette -->
   <div
     class="hidden sm:flex items-end absolute bottom-4 left-4 md:left-10 lg:left-16 opacity-80"
   >
@@ -85,7 +83,6 @@ const icicleBg = spriteDataUri(ICICLE_TILE);
         class="hidden lg:block relative z-10 w-[44px] h-[20px] shrink-0 ml-1"
         set:html={renderRects(SNOW_MOUND)}
       />
-      <!-- Grounding snow drift cap -->
       <svg
         viewBox={`0 0 ${SNOW_DRIFT.width} ${SNOW_DRIFT.height}`}
         shape-rendering="crispEdges"
@@ -95,7 +92,6 @@ const icicleBg = spriteDataUri(ICICLE_TILE);
     </div>
   </div>
 
-  <!-- Quiet bottom-right snowy corner silhouette -->
   <div
     class="hidden sm:flex items-end absolute bottom-4 right-4 md:right-10 lg:right-16 opacity-80"
   >
@@ -118,7 +114,6 @@ const icicleBg = spriteDataUri(ICICLE_TILE);
         class="relative z-10 w-[54px] h-[90px] md:w-[69px] md:h-[115px] shrink-0"
         set:html={renderRects(TALL_SPRUCE)}
       />
-      <!-- Grounding snow drift cap -->
       <svg
         viewBox={`0 0 ${SNOW_DRIFT.width} ${SNOW_DRIFT.height}`}
         shape-rendering="crispEdges"
@@ -128,7 +123,6 @@ const icicleBg = spriteDataUri(ICICLE_TILE);
     </div>
   </div>
 
-  <!-- Subtle bottom-center mobile accents so phones also feel cozy without crowding buttons -->
   <div
     class="flex sm:hidden items-end justify-between absolute inset-x-4 bottom-4 opacity-55"
   >
@@ -146,7 +140,6 @@ const icicleBg = spriteDataUri(ICICLE_TILE);
     />
   </div>
 
-  <!-- Soft fade at very bottom edge so hero transitions seamlessly into Work -->
   <div
     class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-neutral-950/70 to-transparent"
   >

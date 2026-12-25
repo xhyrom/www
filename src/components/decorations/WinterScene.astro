@@ -52,17 +52,14 @@ const terrainBg = spriteDataUri(TERRAIN_TILE);
   aria-hidden="true"
   class="winter-scene hidden relative w-full overflow-hidden pointer-events-none select-none mt-16 md:mt-24 pt-28"
 >
-  <!-- Soft cool winter ground haze -->
   <div
     class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-sky-200/[0.045] via-slate-300/[0.02] to-transparent"
   >
   </div>
 
-  <!-- Pixel-art panoramic stage aligned with site content width -->
   <div
     class="relative z-10 max-w-6xl mx-auto px-4 md:px-6 h-0 flex items-end justify-between"
   >
-    <!-- Left grove -->
     <div class="flex items-end gap-1 sm:gap-2 translate-y-[4px]">
       <svg
         viewBox={`0 0 ${TALL_SPRUCE.width} ${TALL_SPRUCE.height}`}
@@ -84,7 +81,6 @@ const terrainBg = spriteDataUri(TERRAIN_TILE);
       />
     </div>
 
-    <!-- Quiet center lantern post -->
     <div
       class="relative hidden lg:flex items-end translate-y-[4px] -translate-x-10"
     >
@@ -100,16 +96,13 @@ const terrainBg = spriteDataUri(TERRAIN_TILE);
       />
     </div>
 
-    <!-- Right campsite: campfire + sleeping fox + snowman + spruce -->
     <div class="flex items-end gap-2 sm:gap-3 translate-y-[4px]">
-      <!-- Campfire with warm amber glow & rising pixel smoke -->
       <div class="relative flex items-end shrink-0 mr-1">
         <div
           class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-28 h-20 rounded-full bg-amber-400/25 blur-2xl animate-campfire-glow"
         >
         </div>
 
-        <!-- Pixel smoke puffs -->
         <span
           class="smoke-puff absolute bottom-8 left-[18px] w-2 h-2 bg-neutral-400/50"
           style="animation-delay: 0s;"></span>
@@ -136,7 +129,6 @@ const terrainBg = spriteDataUri(TERRAIN_TILE);
         </div>
       </div>
 
-      <!-- Sleeping fox curled next to fire -->
       <svg
         viewBox={`0 0 ${SLEEPING_FOX.width} ${SLEEPING_FOX.height}`}
         shape-rendering="crispEdges"
@@ -144,7 +136,6 @@ const terrainBg = spriteDataUri(TERRAIN_TILE);
         set:html={renderRects(SLEEPING_FOX)}
       />
 
-      <!-- Classic snowman (no hat) -->
       <svg
         viewBox={`0 0 ${SNOWMAN.width} ${SNOWMAN.height}`}
         shape-rendering="crispEdges"
@@ -167,14 +158,12 @@ const terrainBg = spriteDataUri(TERRAIN_TILE);
     </div>
   </div>
 
-  <!-- Full-width repeating Minecraft-style snowy grass block ground -->
   <div class="relative w-full h-[50px]">
     <div
       class="w-full h-full bg-repeat-x"
       style={`background-image: ${terrainBg}; background-size: 160px 50px; image-rendering: pixelated;`}
     >
     </div>
-    <!-- Subtle fade into neutral-950 at the very bottom -->
     <div
       class="absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-neutral-950 to-transparent"
     >

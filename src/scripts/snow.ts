@@ -45,19 +45,16 @@ function createFlake(width: number, height: number, scatterY: boolean): Flake {
   let shape: Flake["shape"] = "square";
 
   if (depth < 0.55) {
-    // Distant fine pixel snow
     size = 2;
     speedY = 14 + Math.random() * 14;
     opacity = 0.25 + Math.random() * 0.25;
   } else if (depth < 0.88) {
-    // Mid layer crisp square flakes
     size = 3;
     speedY = 24 + Math.random() * 18;
     opacity = 0.45 + Math.random() * 0.28;
     if (Math.random() < 0.2) shape = "diamond";
   } else {
-    // Foreground gentle pixel snowflakes
-    size = Math.random() < 0.5 ? 2 : 1; // grid unit for plus/diamond shapes
+    size = Math.random() < 0.5 ? 2 : 1;
     speedY = 32 + Math.random() * 20;
     opacity = 0.6 + Math.random() * 0.25;
     shape = Math.random() < 0.65 ? "plus" : "square";
