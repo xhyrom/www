@@ -93,6 +93,10 @@ const SPRITE_PALETTE: Record<string, string> = {
   I: "#475569",
   i: "#334155",
   c: "#1e293b",
+  // Ice / frost
+  B: "#e0f2fe",
+  p: "#bae6fd",
+  q: "#7dd3fc",
   // Terrain dirt
   d: "#36251c",
   e: "#291c15",
@@ -238,6 +242,31 @@ export const LANTERN_POST = compileSprite(
 
 export const SNOW_MOUND = compileSprite(
   ["...WWWW....", "..WWWWwS...", ".WwSSiiSS..", "SSiiiIiiSS.", "iiiicciiiic"],
+  SPRITE_PALETTE,
+);
+
+// Seamless 32x6 repeating pixel frost / icicle trim for hero top edge
+export const ICICLE_TILE = compileSprite(
+  [
+    "WWWWwWWWWWWwWWWWWWWWwWWWWWWwWWWW",
+    "wSSwBWSSwSSwBBWwSSwBBSSwSSwBWSSw",
+    ".p.B..q..p..pB..q..B..p..q..B.p.",
+    "....p....q...p.....p..q.....p...",
+    ".........p.........q............",
+    "................................",
+  ],
+  SPRITE_PALETTE,
+);
+
+// Gentle stepped Minecraft snow drift cap for hero bottom corners
+export const SNOW_DRIFT = compileSprite(
+  [
+    "......WWWWWW........",
+    "...WWWWWWWWWWw......",
+    ".WWWWwWWWWwWWWWw....",
+    "SWwSSWWwSSWWwSSWWw..",
+    ".SSS..SSS..SSS..SS..",
+  ],
   SPRITE_PALETTE,
 );
 
