@@ -22,10 +22,11 @@ import Layout from "../layouts/Layout.astro";
 import Hero from "../components/hero/Hero.astro";
 import Work from "../components/work/Work.astro";
 import About from "../components/about/About.astro";
+import WinterScene from "../components/decorations/WinterScene.astro";
 ---
 
 <Layout>
-  <main class="relative min-h-screen w-full pb-32">
+  <main class="relative min-h-screen w-full overflow-x-clip">
     <div
       class="fixed top-0 left-1/2 -translate-x-1/2 w-200 h-100 bg-amber-400/10 blur-[120px] pointer-events-none -z-10"
     >
@@ -36,5 +37,7 @@ import About from "../components/about/About.astro";
       <Work />
       <About />
     </div>
+
+    <WinterScene />
   </main>
 </Layout>
