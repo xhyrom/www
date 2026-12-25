@@ -242,17 +242,6 @@ export const ICICLE_TILE = compileSprite(
   SPRITE_PALETTE,
 );
 
-export const SNOW_DRIFT = compileSprite(
-  [
-    "......WWWWWW........",
-    "...WWWWWWWWWWw......",
-    ".WWWWwWWWWwWWWWw....",
-    "SWwSSWWwSSWWwSSWWw..",
-    ".SSS..SSS..SSS..SS..",
-  ],
-  SPRITE_PALETTE,
-);
-
 export const TERRAIN_TILE = compileSprite(
   [
     "WWWWWWwWWWWWWWWwWWWWWWWWWWwWWWWW",
