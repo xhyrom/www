@@ -22,6 +22,20 @@ import { Image } from "astro:assets";
 
 import me from "../../assets/me.png";
 import HeroWinter from "../decorations/HeroWinter.astro";
+import {
+  SHORT_SPRUCE,
+  SNOWMAN,
+  type PixelSprite,
+} from "../decorations/pixelSprites";
+
+function renderRects(sprite: PixelSprite) {
+  return sprite.rects
+    .map(
+      (r) =>
+        `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${r.fill}" />`,
+    )
+    .join("");
+}
 ---
 
 <section
@@ -46,14 +60,54 @@ import HeroWinter from "../decorations/HeroWinter.astro";
       />
     </div>
 
-    <h1
-      class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 text-white"
+    <div class="flex items-end justify-center gap-3 md:gap-5 mb-6 px-4">
+      <svg
+        data-winter-accent
+        aria-hidden="true"
+        viewBox={`0 0 ${SHORT_SPRUCE.width} ${SHORT_SPRUCE.height}`}
+        shape-rendering="crispEdges"
+        class="hidden sm:[&.winter-on]:block w-[33px] h-[51px] md:w-[44px] md:h-[68px] shrink-0 select-none pointer-events-none"
+        set:html={renderRects(SHORT_SPRUCE)}
+      />
+
+      <h1
+        class="text-5xl md:text-7xl font-extrabold tracking-tight text-white leading-none"
+      >
+        Hi, <span
+          class="text-amber-400 drop-shadow-[0_0_15px_rgba(251,191,36,0.6)]"
+          >Jozef</span
+        > here.
+      </h1>
+
+      <svg
+        data-winter-accent
+        aria-hidden="true"
+        viewBox={`0 0 ${SNOWMAN.width} ${SNOWMAN.height}`}
+        shape-rendering="crispEdges"
+        class="hidden sm:[&.winter-on]:block w-[33px] h-[39px] md:w-[44px] md:h-[52px] shrink-0 select-none pointer-events-none"
+        set:html={renderRects(SNOWMAN)}
+      />
+    </div>
+
+    <div
+      data-winter-accent
+      class="hidden max-sm:[&.winter-on]:flex items-end justify-center gap-4 mb-5 -mt-2"
     >
-      Hi, <span
-        class="text-amber-400 drop-shadow-[0_0_15px_rgba(251,191,36,0.6)]"
-        >Jozef</span
-      > here.
-    </h1>
+      <svg
+        aria-hidden="true"
+        viewBox={`0 0 ${SHORT_SPRUCE.width} ${SHORT_SPRUCE.height}`}
+        shape-rendering="crispEdges"
+        class="w-[26px] h-[40px] shrink-0 select-none pointer-events-none"
+        set:html={renderRects(SHORT_SPRUCE)}
+      />
+      <svg
+        aria-hidden="true"
+        viewBox={`0 0 ${SNOWMAN.width} ${SNOWMAN.height}`}
+        shape-rendering="crispEdges"
+        class="w-[26px] h-[31px] shrink-0 select-none pointer-events-none"
+        set:html={renderRects(SNOWMAN)}
+      />
+    </div>
 
     <p
       class="text-lg md:text-xl text-neutral-400 max-w-2xl mb-10 leading-relaxed px-4"
@@ -81,3 +135,14 @@ import HeroWinter from "../decorations/HeroWinter.astro";
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (() => {
+    const m = new Date().getMonth();
+    if (m < 3 || m === 11) {
+      document
+        .querySelectorAll("[data-winter-accent]")
+        .forEach((el) => el.classList.add("winter-on"));
+    }
+  })();
+</script>

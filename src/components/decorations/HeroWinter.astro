@@ -17,14 +17,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {
-  ICICLE_TILE,
-  LANTERN_POST,
-  SHORT_SPRUCE,
-  SNOW_MOUND,
-  TALL_SPRUCE,
-  type PixelSprite,
-} from "./pixelSprites";
+import { ICICLE_TILE, type PixelSprite } from "./pixelSprites";
 
 function renderRects(sprite: PixelSprite) {
   return sprite.rects
@@ -41,94 +34,17 @@ function spriteDataUri(sprite: PixelSprite) {
 }
 
 const icicleBg = spriteDataUri(ICICLE_TILE);
-const horizonTile = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 4" shape-rendering="crispEdges">` +
-    `<rect x="0" y="0" width="32" height="1" fill="#dbe4ee" />` +
-    `<rect x="4" y="0" width="5" height="1" fill="#f1f5f9" />` +
-    `<rect x="17" y="0" width="7" height="1" fill="#f1f5f9" />` +
-    `<rect x="0" y="1" width="32" height="1" fill="#94a3b8" />` +
-    `<rect x="2" y="1" width="4" height="1" fill="#cbd5e1" />` +
-    `<rect x="13" y="1" width="6" height="1" fill="#cbd5e1" />` +
-    `<rect x="25" y="1" width="5" height="1" fill="#cbd5e1" />` +
-    `<rect x="0" y="2" width="32" height="1" fill="#1e293b" />` +
-    `<rect x="0" y="3" width="32" height="1" fill="#0f172a" />` +
-    `</svg>`,
-)}")`;
 ---
 
 <div
   id="hero-winter"
   aria-hidden="true"
-  class="hidden absolute inset-0 pointer-events-none select-none overflow-hidden transition-opacity duration-150"
+  class="hidden absolute inset-x-0 top-0 h-[24px] pointer-events-none select-none overflow-hidden"
 >
   <div
-    class="absolute inset-x-0 top-0 h-[24px] opacity-65 bg-repeat-x bg-left-top"
+    class="w-full h-full opacity-65 bg-repeat-x bg-left-top"
     style={`background-image: ${icicleBg}; background-size: 128px 24px; image-rendering: pixelated; mask-image: linear-gradient(to right, black 0%, black 22%, transparent 48%, transparent 52%, black 78%, black 100%); -webkit-mask-image: linear-gradient(to right, black 0%, black 22%, transparent 48%, transparent 52%, black 78%, black 100%);`}
   >
-  </div>
-
-  <div class="absolute inset-x-0 bottom-0">
-    <div
-      class="relative max-w-6xl mx-auto px-4 sm:px-6 h-0 flex items-end justify-between"
-    >
-      <div class="flex items-end gap-1.5 translate-y-[2px]">
-        <svg
-          viewBox={`0 0 ${SHORT_SPRUCE.width} ${SHORT_SPRUCE.height}`}
-          shape-rendering="crispEdges"
-          class="w-[33px] h-[51px] sm:w-[44px] sm:h-[68px] md:w-[55px] md:h-[85px] shrink-0"
-          set:html={renderRects(SHORT_SPRUCE)}
-        />
-        <div class="relative hidden md:flex items-end">
-          <div
-            class="absolute -top-2 left-4 w-20 h-20 rounded-full bg-amber-400/15 blur-xl animate-pulse-slow"
-          >
-          </div>
-          <svg
-            viewBox={`0 0 ${LANTERN_POST.width} ${LANTERN_POST.height}`}
-            shape-rendering="crispEdges"
-            class="relative w-[32px] h-[56px] shrink-0"
-            set:html={renderRects(LANTERN_POST)}
-          />
-        </div>
-        <svg
-          viewBox={`0 0 ${SNOW_MOUND.width} ${SNOW_MOUND.height}`}
-          shape-rendering="crispEdges"
-          class="hidden lg:block w-[44px] h-[20px] shrink-0 ml-1"
-          set:html={renderRects(SNOW_MOUND)}
-        />
-      </div>
-
-      <div class="flex items-end gap-1.5 translate-y-[2px]">
-        <svg
-          viewBox={`0 0 ${SNOW_MOUND.width} ${SNOW_MOUND.height}`}
-          shape-rendering="crispEdges"
-          class="w-[44px] h-[20px] shrink-0 mr-1"
-          set:html={renderRects(SNOW_MOUND)}
-        />
-        <svg
-          viewBox={`0 0 ${SHORT_SPRUCE.width} ${SHORT_SPRUCE.height}`}
-          shape-rendering="crispEdges"
-          class="hidden md:block w-[44px] h-[68px] shrink-0"
-          set:html={renderRects(SHORT_SPRUCE)}
-        />
-        <svg
-          viewBox={`0 0 ${TALL_SPRUCE.width} ${TALL_SPRUCE.height}`}
-          shape-rendering="crispEdges"
-          class="hidden sm:block w-[54px] h-[90px] md:w-[69px] md:h-[115px] shrink-0"
-          set:html={renderRects(TALL_SPRUCE)}
-        />
-      </div>
-    </div>
-
-    <div
-      class="w-full h-[16px] bg-repeat-x bg-left-top opacity-75"
-      style={`background-image: ${horizonTile}; background-size: 128px 16px; image-rendering: pixelated;`}
-    >
-    </div>
-    <div
-      class="absolute inset-x-0 bottom-0 h-3 bg-gradient-to-t from-neutral-950 to-transparent"
-    >
-    </div>
   </div>
 </div>
 
@@ -137,22 +53,7 @@ const horizonTile = `url("data:image/svg+xml,${encodeURIComponent(
     const m = new Date().getMonth();
     if (m < 3 || m === 11) {
       const el = document.getElementById("hero-winter");
-      if (!el) return;
-      el.classList.remove("hidden");
-
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      if (reduced) return;
-
-      const updateFade = () => {
-        const range = Math.max(window.innerHeight * 0.6, 1);
-        const progress = Math.min(Math.max(window.scrollY / range, 0), 1);
-        el.style.opacity = String(1 - progress);
-      };
-
-      updateFade();
-      window.addEventListener("scroll", updateFade, { passive: true });
+      if (el) el.classList.remove("hidden");
     }
   })();
 </script>
