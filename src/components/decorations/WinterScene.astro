@@ -1,0 +1,182 @@
+---
+/**
+ * @license
+ * Copyright (c) 2022 Jozef Steinhübl
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+import {
+  CAMPFIRE_FLAME,
+  CAMPFIRE_LOGS,
+  LANTERN_POST,
+  SHORT_SPRUCE,
+  SLEEPING_FOX,
+  SNOWMAN,
+  SNOW_MOUND,
+  TALL_SPRUCE,
+  TERRAIN_TILE,
+  type PixelSprite,
+} from "./pixelSprites";
+
+function renderRects(sprite: PixelSprite) {
+  return sprite.rects
+    .map(
+      (r) =>
+        `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${r.fill}" />`,
+    )
+    .join("");
+}
+
+function spriteDataUri(sprite: PixelSprite) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sprite.width} ${sprite.height}" shape-rendering="crispEdges">${renderRects(sprite)}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+const terrainBg = spriteDataUri(TERRAIN_TILE);
+---
+
+<div
+  id="winter-scene"
+  aria-hidden="true"
+  class="winter-scene hidden relative w-full overflow-hidden pointer-events-none select-none mt-16 md:mt-24 pt-28"
+>
+  <div
+    class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-sky-200/[0.045] via-slate-300/[0.02] to-transparent"
+  >
+  </div>
+
+  <div
+    class="relative z-10 max-w-6xl mx-auto px-4 md:px-6 h-0 flex items-end justify-between"
+  >
+    <div class="flex items-end gap-1 sm:gap-2 translate-y-[4px]">
+      <svg
+        viewBox={`0 0 ${TALL_SPRUCE.width} ${TALL_SPRUCE.height}`}
+        shape-rendering="crispEdges"
+        class="w-[60px] h-[100px] sm:w-[75px] sm:h-[125px] shrink-0"
+        set:html={renderRects(TALL_SPRUCE)}
+      />
+      <svg
+        viewBox={`0 0 ${SHORT_SPRUCE.width} ${SHORT_SPRUCE.height}`}
+        shape-rendering="crispEdges"
+        class="hidden sm:block w-[55px] h-[85px] shrink-0"
+        set:html={renderRects(SHORT_SPRUCE)}
+      />
+      <svg
+        viewBox={`0 0 ${SNOW_MOUND.width} ${SNOW_MOUND.height}`}
+        shape-rendering="crispEdges"
+        class="hidden md:block w-[55px] h-[25px] shrink-0 ml-1"
+        set:html={renderRects(SNOW_MOUND)}
+      />
+    </div>
+
+    <div
+      class="relative hidden lg:flex items-end translate-y-[4px] -translate-x-10"
+    >
+      <div
+        class="absolute -top-2 left-5 w-24 h-24 rounded-full bg-amber-400/20 blur-xl animate-pulse-slow"
+      >
+      </div>
+      <svg
+        viewBox={`0 0 ${LANTERN_POST.width} ${LANTERN_POST.height}`}
+        shape-rendering="crispEdges"
+        class="relative w-[40px] h-[70px] shrink-0"
+        set:html={renderRects(LANTERN_POST)}
+      />
+    </div>
+
+    <div class="flex items-end gap-2 sm:gap-3 translate-y-[4px]">
+      <div class="relative flex items-end shrink-0 mr-1">
+        <div
+          class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-28 h-20 rounded-full bg-amber-400/25 blur-2xl animate-campfire-glow"
+        >
+        </div>
+
+        <span
+          class="smoke-puff absolute bottom-8 left-[18px] w-2 h-2 bg-neutral-400/50"
+          style="animation-delay: 0s;"></span>
+        <span
+          class="smoke-puff absolute bottom-9 left-[26px] w-2.5 h-2.5 bg-neutral-300/40"
+          style="animation-delay: 1.1s;"></span>
+        <span
+          class="smoke-puff absolute bottom-8 left-[21px] w-1.5 h-1.5 bg-neutral-400/45"
+          style="animation-delay: 2.2s;"></span>
+
+        <div class="relative w-[48px] h-[32px] sm:w-[60px] sm:h-[40px]">
+          <svg
+            viewBox={`0 0 ${CAMPFIRE_LOGS.width} ${CAMPFIRE_LOGS.height}`}
+            shape-rendering="crispEdges"
+            class="absolute inset-0 w-full h-full"
+            set:html={renderRects(CAMPFIRE_LOGS)}
+          />
+          <svg
+            viewBox={`0 0 ${CAMPFIRE_FLAME.width} ${CAMPFIRE_FLAME.height}`}
+            shape-rendering="crispEdges"
+            class="absolute inset-0 w-full h-full animate-campfire-flicker origin-bottom"
+            set:html={renderRects(CAMPFIRE_FLAME)}
+          />
+        </div>
+      </div>
+
+      <svg
+        viewBox={`0 0 ${SLEEPING_FOX.width} ${SLEEPING_FOX.height}`}
+        shape-rendering="crispEdges"
+        class="hidden sm:block w-[60px] h-[35px] shrink-0"
+        set:html={renderRects(SLEEPING_FOX)}
+      />
+
+      <svg
+        viewBox={`0 0 ${SNOWMAN.width} ${SNOWMAN.height}`}
+        shape-rendering="crispEdges"
+        class="w-[44px] h-[52px] sm:w-[55px] sm:h-[65px] shrink-0"
+        set:html={renderRects(SNOWMAN)}
+      />
+
+      <svg
+        viewBox={`0 0 ${SHORT_SPRUCE.width} ${SHORT_SPRUCE.height}`}
+        shape-rendering="crispEdges"
+        class="hidden md:block w-[55px] h-[85px] shrink-0"
+        set:html={renderRects(SHORT_SPRUCE)}
+      />
+      <svg
+        viewBox={`0 0 ${TALL_SPRUCE.width} ${TALL_SPRUCE.height}`}
+        shape-rendering="crispEdges"
+        class="w-[60px] h-[100px] sm:w-[75px] sm:h-[125px] shrink-0"
+        set:html={renderRects(TALL_SPRUCE)}
+      />
+    </div>
+  </div>
+
+  <div class="relative w-full h-[50px]">
+    <div
+      class="w-full h-full bg-repeat-x"
+      style={`background-image: ${terrainBg}; background-size: 160px 50px; image-rendering: pixelated;`}
+    >
+    </div>
+    <div
+      class="absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-neutral-950 to-transparent"
+    >
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const m = new Date().getMonth();
+    if (m < 3 || m === 11) {
+      const el = document.getElementById("winter-scene");
+      if (el) el.classList.remove("hidden");
+    }
+  })();
+</script>

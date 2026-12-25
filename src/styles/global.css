@@ -29,8 +29,82 @@
   }
 }
 
+@keyframes campfire-flicker {
+  0%,
+  100% {
+    transform: scaleY(1);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scaleY(1.08);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(0.92);
+    opacity: 0.88;
+  }
+  75% {
+    transform: scaleY(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes campfire-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(8px, -42px);
+    opacity: 0;
+  }
+}
+
 @layer utilities {
   .animate-fade-in-up {
     animation: fade-in-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-campfire-flicker {
+    animation: campfire-flicker 1.2s steps(3, end) infinite;
+  }
+
+  .animate-campfire-glow {
+    animation: campfire-glow 2.4s ease-in-out infinite;
+  }
+
+  .smoke-puff {
+    animation: smoke-rise 3.3s steps(8, end) infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: campfire-glow 4s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-campfire-flicker,
+  .animate-campfire-glow,
+  .smoke-puff,
+  .animate-pulse-slow {
+    animation: none;
+  }
+  .smoke-puff {
+    opacity: 0;
   }
 }
