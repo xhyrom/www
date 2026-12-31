@@ -3,7 +3,7 @@
 import {
   fox,
   rabbit,
-  yearSign,
+  yearDigits,
 } from "../components/decorations/newYearSprites";
 import type { PixelSprite } from "../components/decorations/pixelSprites";
 
@@ -41,22 +41,30 @@ function drawSnow(ctx: CanvasRenderingContext2D) {
   }
 }
 
-function drawSign(ctx: CanvasRenderingContext2D, sign: PixelSprite) {
-  const left = (ctx.canvas.width - sign.width) / 2;
-  ctx.fillStyle = "#6b3925";
-  ctx.fillRect(left - 5, 48, sign.width + 10, 10);
-  ctx.fillStyle = "#351f24";
-  ctx.fillRect(left - 4, 47, sign.width + 8, 10);
-  ctx.fillStyle = "#bb7435";
-  ctx.fillRect(left - 4, 46, sign.width + 8, 1);
-  ctx.fillRect(left - 4, 57, sign.width + 8, 1);
-  ctx.fillRect(left - 3, 51, 1, 1);
-  ctx.fillRect(left + sign.width + 2, 51, 1, 1);
-  ctx.fillStyle = snow;
-  ctx.fillRect(left - 4, 46, 9, 1);
-  ctx.fillRect(left - 2, 45, 5, 1);
-  ctx.fillRect(left + sign.width, 46, 4, 1);
-  drawSprite(ctx, sign, left, 48);
+function drawYear(
+  ctx: CanvasRenderingContext2D,
+  digits: PixelSprite[],
+  time: number,
+) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, ctx.canvas.width, 55);
+  ctx.clip();
+  digits.forEach((digit, i) => {
+    const age = time - 450 - i * 220;
+    if (age < 0) return;
+
+    const x = 64 + i * 8;
+    const t = Math.min(1, age / 360);
+    const y = 47 + Math.round(8 * (1 - t) ** 2 - 3 * Math.sin(Math.PI * t));
+    ctx.fillStyle = "#291e19";
+    for (const rect of digit.rects) {
+      ctx.fillRect(x + rect.x - 1, y + rect.y, rect.w + 2, 1);
+      ctx.fillRect(x + rect.x, y + rect.y - 1, rect.w, 3);
+    }
+    drawSprite(ctx, digit, x, y);
+  });
+  ctx.restore();
 }
 
 function glint(
@@ -157,7 +165,7 @@ export function startShow(button: HTMLButtonElement, year: number) {
   const ctx = button.querySelector("canvas")!.getContext("2d");
   if (!ctx) return;
 
-  const sign = yearSign(year);
+  const digits = yearDigits(year);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   let alternate = false;
   let frame = 0;
@@ -193,7 +201,7 @@ export function startShow(button: HTMLButtonElement, year: number) {
     sparkler(ctx, 117, 39 - rabbitY, -1, time);
     drawSprite(ctx, fox, 14, 26 - foxY);
     drawSprite(ctx, rabbit, 115, 25 - rabbitY);
-    drawSign(ctx, sign);
+    drawYear(ctx, digits, time);
   };
 
   function play() {
