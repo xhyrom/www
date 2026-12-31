@@ -41,7 +41,7 @@ function renderRects(sprite: PixelSprite) {
 
 <section
   id="home"
-  class="relative min-h-svh flex flex-col items-center justify-center text-center py-24 sm:py-20"
+  class="relative min-h-svh flex flex-col items-center justify-center text-center py-24 md:py-20"
 >
   <HeroWinter />
 
@@ -55,6 +55,8 @@ function renderRects(sprite: PixelSprite) {
       <Image
         src={me}
         alt="Jozef"
+        loading="eager"
+        fetchpriority="high"
         class="relative w-28 h-28 md:w-32 md:h-32 rounded-full object-cover ring-1 ring-white/20 shadow-2xl"
         width={128}
         height={128}
@@ -62,7 +64,9 @@ function renderRects(sprite: PixelSprite) {
       <NewYear />
     </div>
 
-    <div class="flex items-end justify-center gap-3 md:gap-5 mb-6 px-4">
+    <div
+      class="greeting flex items-end justify-center gap-3 md:gap-5 mb-6 px-4"
+    >
       <svg
         data-winter-accent
         aria-hidden="true"
@@ -139,6 +143,28 @@ function renderRects(sprite: PixelSprite) {
     </div>
   </div>
 </section>
+
+<style>
+  @media (width < 48rem) and (height < 46rem) {
+    .greeting,
+    p {
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: min(10vw, 3rem);
+    }
+
+    div[data-winter-accent] {
+      display: none;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+  }
+</style>
 
 <script is:inline>
   (() => {
