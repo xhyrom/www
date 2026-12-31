@@ -17,7 +17,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { Icon } from "astro-icon/components";
+import SectionLabel from "../SectionLabel.astro";
 import { Image } from "astro:assets";
 import me from "../../assets/me.png";
 import avatar from "../../assets/avatar.png";
@@ -32,11 +32,7 @@ import Toolkit from "./Toolkit.astro";
   class="scroll-mt-0 min-h-svh flex flex-col justify-center max-w-6xl mx-auto px-6 py-24"
 >
   <div class="mb-16">
-    <div
-      class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-amber-400 mb-6 uppercase tracking-widest"
-    >
-      <Icon name="lucide:user" class="w-4 h-4" /> Who am I?
-    </div>
+    <SectionLabel icon="lucide:user" sled="rabbit">Who am I?</SectionLabel>
     <h2 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight">
       Behind the Code.
     </h2>

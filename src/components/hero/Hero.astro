@@ -22,6 +22,7 @@ import { Image } from "astro:assets";
 
 import me from "../../assets/me.png";
 import HeroWinter from "../decorations/HeroWinter.astro";
+import NewYear from "../decorations/NewYear.astro";
 import {
   SHORT_SPRUCE,
   SNOWMAN,
@@ -40,7 +41,7 @@ function renderRects(sprite: PixelSprite) {
 
 <section
   id="home"
-  class="relative min-h-svh flex flex-col items-center justify-center text-center pb-20 pt-20"
+  class="relative min-h-svh flex flex-col items-center justify-center text-center py-24 md:py-20"
 >
   <HeroWinter />
 
@@ -54,13 +55,18 @@ function renderRects(sprite: PixelSprite) {
       <Image
         src={me}
         alt="Jozef"
+        loading="eager"
+        fetchpriority="high"
         class="relative w-28 h-28 md:w-32 md:h-32 rounded-full object-cover ring-1 ring-white/20 shadow-2xl"
         width={128}
         height={128}
       />
+      <NewYear />
     </div>
 
-    <div class="flex items-end justify-center gap-3 md:gap-5 mb-6 px-4">
+    <div
+      class="greeting flex items-end justify-center gap-3 md:gap-5 mb-6 px-4"
+    >
       <svg
         data-winter-accent
         aria-hidden="true"
@@ -110,17 +116,19 @@ function renderRects(sprite: PixelSprite) {
     </div>
 
     <p
-      class="text-lg md:text-xl text-neutral-400 max-w-2xl mb-10 leading-relaxed px-4"
+      class="text-lg md:text-xl text-neutral-400 max-w-2xl mb-6 sm:mb-10 leading-normal sm:leading-relaxed px-4"
     >
       I'm a 18-year-old developer who's been fascinated with building things
       since I was ten. I love coming up with creative, efficient, and useful
       solutions to problems.
     </p>
 
-    <div class="flex flex-wrap justify-center items-center gap-4">
+    <div
+      class="flex flex-wrap justify-center items-center gap-2 sm:gap-4 text-sm sm:text-base"
+    >
       <a
         href="mailto:jozef@steinhubl.com"
-        class="px-8 py-3 rounded-full bg-white text-black font-bold hover:scale-105 transition-transform duration-300 flex items-center gap-2"
+        class="px-4 sm:px-8 py-3 rounded-full bg-white text-black font-bold hover:scale-105 transition-transform duration-300 flex items-center gap-2"
       >
         <Icon name="lucide:mail" class="w-5 h-5" />
         Contact Me
@@ -128,13 +136,35 @@ function renderRects(sprite: PixelSprite) {
 
       <a
         href="#work"
-        class="px-8 py-3 rounded-full bg-white/5 border border-white/10 text-white font-semibold hover:bg-white/10 transition-colors duration-300 backdrop-blur-sm"
+        class="px-4 sm:px-8 py-3 rounded-full bg-white/5 border border-white/10 text-white font-semibold hover:bg-white/10 transition-colors duration-300 backdrop-blur-sm"
       >
         View My Work
       </a>
     </div>
   </div>
 </section>
+
+<style>
+  @media (width < 48rem) and (height < 46rem) {
+    .greeting,
+    p {
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: min(10vw, 3rem);
+    }
+
+    div[data-winter-accent] {
+      display: none;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+  }
+</style>
 
 <script is:inline>
   (() => {

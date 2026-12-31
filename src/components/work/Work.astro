@@ -17,6 +17,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+import SectionLabel from "../SectionLabel.astro";
 import { Icon } from "astro-icon/components";
 import { projects } from "../../data/projects";
 
@@ -31,11 +32,7 @@ import ProjectCard from "./Card.astro";
     class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8"
   >
     <div class="max-w-2xl">
-      <div
-        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-amber-400 mb-6 uppercase tracking-widest"
-      >
-        <Icon name="lucide:code" class="w-4 h-4" /> Open Source
-      </div>
+      <SectionLabel icon="lucide:code" sled="fox">Open Source</SectionLabel>
       <h2
         class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-4"
       >

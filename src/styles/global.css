@@ -97,7 +97,20 @@
   }
 }
 
+@media (35rem <= width < 48rem) and (height < 35rem) {
+  nav:has(.nav-link) {
+    left: 1.5rem;
+    translate: none;
+  }
+
+  #social-bar {
+    inset: 1.5rem 1.5rem auto auto;
+    translate: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
   .animate-campfire-flicker,
   .animate-campfire-glow,
   .smoke-puff,

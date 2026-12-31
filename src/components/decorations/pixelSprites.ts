@@ -30,7 +30,8 @@ export interface PixelSprite {
   rects: PixelRect[];
 }
 
-function compileSprite(
+/* @__NO_SIDE_EFFECTS__ */
+export function compileSprite(
   rows: string[],
   palette: Record<string, string>,
 ): PixelSprite {
