@@ -1,10 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import {
-  fox,
-  rabbit,
-  yearDigits,
-} from "../components/decorations/newYearSprites";
+import { fox, rabbit } from "../components/decorations/newYearSprites";
 import type { PixelSprite } from "../components/decorations/pixelSprites";
 
 const gold = "#ffbe38";
@@ -39,32 +35,6 @@ function drawSnow(ctx: CanvasRenderingContext2D) {
     ctx.fillRect(x, 54, 3, 1);
     ctx.fillRect(x + 2, 53, 4, 1);
   }
-}
-
-function drawYear(
-  ctx: CanvasRenderingContext2D,
-  digits: PixelSprite[],
-  time: number,
-) {
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(0, 0, ctx.canvas.width, 55);
-  ctx.clip();
-  digits.forEach((digit, i) => {
-    const age = time - 450 - i * 220;
-    if (age < 0) return;
-
-    const x = 64 + i * 8;
-    const t = Math.min(1, age / 360);
-    const y = 47 + Math.round(8 * (1 - t) ** 2 - 3 * Math.sin(Math.PI * t));
-    ctx.fillStyle = "#291e19";
-    for (const rect of digit.rects) {
-      ctx.fillRect(x + rect.x - 1, y + rect.y, rect.w + 2, 1);
-      ctx.fillRect(x + rect.x, y + rect.y - 1, rect.w, 3);
-    }
-    drawSprite(ctx, digit, x, y);
-  });
-  ctx.restore();
 }
 
 function glint(
@@ -165,7 +135,6 @@ export function startShow(button: HTMLButtonElement, year: number) {
   const ctx = button.querySelector("canvas")!.getContext("2d");
   if (!ctx) return;
 
-  const digits = yearDigits(year);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   let alternate = false;
   let frame = 0;
@@ -201,7 +170,6 @@ export function startShow(button: HTMLButtonElement, year: number) {
     sparkler(ctx, 117, 39 - rabbitY, -1, time);
     drawSprite(ctx, fox, 14, 26 - foxY);
     drawSprite(ctx, rabbit, 115, 25 - rabbitY);
-    drawYear(ctx, digits, time);
   };
 
   function play() {
@@ -224,8 +192,6 @@ export function startShow(button: HTMLButtonElement, year: number) {
     play();
   }
 
-  button.setAttribute("aria-label", `Light the fireworks for ${year}`);
-  button.title = "Light the fireworks";
   button.addEventListener("click", replay);
   reduced.addEventListener("change", play);
   play();
