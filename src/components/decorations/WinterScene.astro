@@ -129,12 +129,30 @@ const terrainBg = spriteDataUri(TERRAIN_TILE);
         </div>
       </div>
 
-      <svg
-        viewBox={`0 0 ${SLEEPING_FOX.width} ${SLEEPING_FOX.height}`}
-        shape-rendering="crispEdges"
-        class="hidden sm:block w-[60px] h-[35px] shrink-0"
-        set:html={renderRects(SLEEPING_FOX)}
-      />
+      <div class="hidden sm:block w-[60px] h-[35px] shrink-0">
+        <svg
+          data-sleeping-fox
+          viewBox={`0 0 ${SLEEPING_FOX.width} ${SLEEPING_FOX.height}`}
+          shape-rendering="crispEdges"
+          class="w-full h-full [html[data-new-year]_&]:hidden"
+          set:html={renderRects(SLEEPING_FOX)}
+        />
+        <svg
+          viewBox="0 0 30 6"
+          shape-rendering="crispEdges"
+          class="hidden w-full translate-y-[32px] [html[data-new-year]_&]:block"
+          fill="#64748b"
+        >
+          {
+            [0, 1, 2, 3].map((step) => (
+              <path
+                transform={`translate(${step * 8} ${step % 2})`}
+                d="M1 1h2v1H1z M0 3h1v1H0z M2 3h1v1H2z M4 3h1v1H4z"
+              />
+            ))
+          }
+        </svg>
+      </div>
 
       <svg
         viewBox={`0 0 ${SNOWMAN.width} ${SNOWMAN.height}`}

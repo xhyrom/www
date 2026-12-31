@@ -1,0 +1,103 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+---
+
+<button id="new-year" type="button" hidden>
+  <canvas width="156" height="60" aria-hidden="true"></canvas>
+</button>
+
+<style>
+  #new-year {
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    translate: -50% 0;
+    width: min(312px, 100vw - 8px);
+    cursor: pointer;
+  }
+
+  @media (min-width: 500px) and (min-height: 740px),
+    (min-width: 768px) and (min-height: 690px) {
+    #new-year {
+      width: 468px;
+      bottom: -18px;
+    }
+  }
+
+  @media (min-width: 768px) and (min-height: 800px) {
+    #new-year {
+      width: 624px;
+      bottom: -20px;
+    }
+  }
+
+  canvas {
+    width: 100%;
+    image-rendering: pixelated;
+  }
+
+  #new-year:focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 1px;
+  }
+
+  #new-year:hover canvas {
+    filter: brightness(1.15);
+    translate: 0 -2px;
+  }
+
+  #new-year:active canvas {
+    translate: 0 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #new-year:is(:hover, :active) canvas {
+      translate: none;
+    }
+
+    #new-year:active {
+      outline: 2px solid #fbbf24;
+    }
+  }
+</style>
+
+<script>
+  import { newYearAt } from "../../scripts/newYear";
+
+  const button = document.querySelector<HTMLButtonElement>("#new-year")!;
+  let stopShow: (() => void) | undefined;
+  let timer: number;
+
+  async function sync() {
+    window.clearTimeout(timer);
+    const now = new Date();
+    const { year, nextChange } = newYearAt(now);
+    // A year exceeds the browser's signed 32-bit timeout limit.
+    timer = window.setTimeout(
+      sync,
+      Math.min(nextChange - now.getTime(), 2 ** 31 - 1),
+    );
+
+    const root = document.documentElement;
+    if (root.dataset.newYear === year?.toString()) return;
+
+    stopShow?.();
+    stopShow = undefined;
+    button.hidden = true;
+    delete root.dataset.newYear;
+    if (!year) return;
+
+    const scene = await import("../../scripts/newYearScene").catch(() => null);
+    if (!scene) return;
+    if (stopShow || newYearAt(new Date()).year !== year) return;
+    stopShow = scene.startShow(button, year);
+    if (stopShow) {
+      button.hidden = false;
+      root.dataset.newYear = String(year);
+    }
+  }
+
+  sync();
+  window.addEventListener("pageshow", sync);
+  document.addEventListener("visibilitychange", sync);
+</script>
