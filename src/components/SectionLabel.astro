@@ -1,0 +1,28 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  icon: string;
+  sled: "fox" | "rabbit";
+}
+
+const { icon, sled } = Astro.props;
+---
+
+<div class="flex items-center mb-6">
+  <div
+    class="inline-flex items-center gap-2 shrink-0 max-w-full px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-amber-400 uppercase tracking-widest"
+  >
+    <Icon name={icon} class="w-4 h-4" />
+    <slot />
+  </div>
+  <canvas
+    data-new-year-scene={sled}
+    aria-hidden="true"
+    width="60"
+    height="40"
+    class="hidden pointer-events-none min-w-0 w-[120px] ms-3 -mt-2 -mb-3 [image-rendering:pixelated] [html[data-new-year]_&]:block"
+  ></canvas>
+</div>

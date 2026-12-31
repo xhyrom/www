@@ -50,7 +50,7 @@ const terrainBg = spriteDataUri(TERRAIN_TILE);
 <div
   id="winter-scene"
   aria-hidden="true"
-  class="winter-scene hidden relative w-full overflow-hidden pointer-events-none select-none mt-16 md:mt-24 pt-28"
+  class="winter-scene hidden relative w-full overflow-hidden pointer-events-none select-none mt-16 md:mt-24 pt-28 [html[data-new-year]_&]:pt-40 max-md:[html[data-new-year]_&]:pb-12"
 >
   <div
     class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-sky-200/[0.045] via-slate-300/[0.02] to-transparent"
@@ -94,6 +94,16 @@ const terrainBg = spriteDataUri(TERRAIN_TILE);
         class="relative w-[40px] h-[70px] shrink-0"
         set:html={renderRects(LANTERN_POST)}
       />
+    </div>
+
+    <div class="relative hidden w-0 [html[data-new-year]_&]:block">
+      <canvas
+        data-new-year-scene="camp"
+        aria-hidden="true"
+        width="112"
+        height="76"
+        class="absolute bottom-[-4px] left-1/2 -translate-x-1/2 w-[112px] min-[390px]:w-[224px] max-w-none [image-rendering:pixelated]"
+      ></canvas>
     </div>
 
     <div class="flex items-end gap-2 sm:gap-3 translate-y-[4px]">

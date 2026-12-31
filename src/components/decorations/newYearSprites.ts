@@ -87,3 +87,26 @@ export const rabbit = compileSprite(
   ],
   palette,
 );
+
+export const foxSmile = compileSprite(
+  [".kk.......kk.", "kook.....kook"],
+  palette,
+);
+export const rabbitSmile = compileSprite(
+  [".kk.......kk.", "kwwk.....kwwk"],
+  palette,
+);
+
+export const sled = compileSprite(
+  [
+    "..............................yy..",
+    ".............................yYYy.",
+    ".aaaaaaaaaaaaaaaaaaaaaaaaaaa..RRy.",
+    ".RRRRRRRRRRRRRRRRRRRRRRRRRRR..RR..",
+    ".....bb...............bb.....RR...",
+    ".....bb...............bb....RR....",
+    "ddddddddddddddddddddddddddddd.....",
+    ".ssssssssssssssssssssssssss.......",
+  ],
+  palette,
+);
